@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event-Listing</title>
+    <link rel="stylesheet" href="./style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-calendar-alt"></i>
+                <span>EventLitez</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li><a href="#events" class="nav-link">Events</a></li>
+                <li><a href="#create" class="nav-link">Create Event</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">Welcome to <span class="gradient-text">EventLitez</span></h1>
+            <p class="hero-description">
+                Discover, create, and manage amazing events with our intuitive platform.
+                Connect with your community and never miss an exciting opportunity.
+            </p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary" onclick="scrollToSection('events')">
+                    <i class="fas fa-search"></i>
+                    Browse Events
+                </button>
+                <button class="btn btn-secondary" onclick="scrollToSection('create')">
+                    <i class="fas fa-plus"></i>
+                    Create Event
+                </button>
+            </div>
+        </div>
+        <div class="hero-stats">
+            <div class="stat-item">
+                <span class="stat-number" id="total-events">0</span>
+                <span class="stat-label">Total Events</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number" id="upcoming-events">0</span>
+                <span class="stat-label">Upcoming</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number" id="categories-count">5</span>
+                <span class="stat-label">Categories</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Events Section -->
+    <section id="events" class="events-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Upcoming Events</h2>
+                <p class="section-description">Discover amazing events happening near you</p>
+            </div>
+
+            <!-- Filter and Search -->
+            <div class="events-controls">
+                <div class="search-container">
+                    <input type="text" id="search-input" placeholder="Search events..." class="search-input">
+                    <i class="fas fa-search search-icon"></i>
+                </div>
+                <div class="filter-container">
+                    <select id="category-filter" class="filter-select">
+                        <option value="">All Categories</option>
+                        <option value="conference">Conference</option>
+                        <option value="workshop">Workshop</option>
+                        <option value="networking">Networking</option>
+                        <option value="entertainment">Entertainment</option>
+                        <option value="sports">Sports</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div class="view-toggle">
+                    <button class="view-btn active" data-view="grid">
+                        <i class="fas fa-th"></i>
+                    </button>
+                    <button class="view-btn" data-view="list">
+                        <i class="fas fa-list"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Events Grid -->
+            <div class="events-container" id="events-container">
+                <!-- Events will be dynamically populated here -->
+            </div>
+
+            <!-- Empty State -->
+            <div class="empty-state" id="empty-state" style="display: none;">
+                <i class="fas fa-calendar-times"></i>
+                <h3>No Events Found</h3>
+                <p>Try adjusting your search criteria or create a new event.</p>
+                <button class="btn btn-primary" onclick="scrollToSection('create')">
+                    Create Your First Event
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Create Event Section -->
+    <section id="create" class="create-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Create New Event</h2>
+                <p class="section-description">Share your amazing event with the community</p>
+            </div>
+
+            <form class="event-form" id="event-form">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="event-name" class="form-label">Event Name *</label>
+                        <input type="text" id="event-name" class="form-input" placeholder="Enter event name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="event-category" class="form-label">Category *</label>
+                        <select id="event-category" class="form-input" required>
+                            <option value="">Select category</option>
+                            <option value="conference">Conference</option>
+                            <option value="workshop">Workshop</option>
+                            <option value="networking">Networking</option>
+                            <option value="entertainment">Entertainment</option>
+                            <option value="sports">Sports</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="event-date" class="form-label">Date *</label>
+                        <input type="date" id="event-date" class="form-input" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="event-time" class="form-label">Time *</label>
+                        <input type="time" id="event-time" class="form-input" required>
+                    </div>
+
+                    <div class="form-group form-group-full">
+                        <label for="event-location" class="form-label">Location *</label>
+                        <input type="text" id="event-location" class="form-input" placeholder="Enter event location"
+                            required>
+                    </div>
+
+                    <div class="form-group form-group-full">
+                        <label for="event-description" class="form-label">Description</label>
+                        <textarea id="event-description" class="form-textarea" placeholder="Describe your event..."
+                            rows="4"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="event-price" class="form-label">Price</label>
+                        <input type="number" id="event-price" class="form-input" placeholder="0.00" min="0" step="0.01">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="event-capacity" class="form-label">Capacity</label>
+                        <input type="number" id="event-capacity" class="form-input" placeholder="100" min="1">
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="reset" class="btn btn-secondary">
+                        <i class="fas fa-times"></i>
+                        Clear Form
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-plus"></i>
+                        Create Event
+                    </button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">About EventLitez</h2>
+                <p class="section-description">Your go-to platform for event management</p>
+            </div>
+
+            <div class="about-content">
+                <div class="about-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-plus-circle"></i>
+                        </div>
+                        <h3>Easy Event Creation</h3>
+                        <p>Create events in minutes with our intuitive form interface</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-search"></i>
+                        </div>
+                        <h3>Smart Discovery</h3>
+                        <p>Find events that match your interests with powerful search and filtering</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <h3>Mobile Responsive</h3>
+                        <p>Access EventLitez seamlessly across all your devices</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h3>Community Driven</h3>
+                        <p>Connect with like-minded people and build your network</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <i class="fas fa-calendar-alt"></i>
+                        <span>EventLitez</span>
+                    </div>
+                    <p>Making event management simple and accessible for everyone.</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-section">
+                        <h4>Platform</h4>
+                        <ul>
+                            <li><a href="#events">Browse Events</a></li>
+                            <li><a href="#create">Create Event</a></li>
+                            <li><a href="#about">About Us</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-section">
+                        <h4>Support</h4>
+                        <ul>
+                            <li><a href="#">Help Center</a></li>
+                            <li><a href="#">Contact Us</a></li>
+                            <li><a href="#">FAQ</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 EventLitez. All rights reserved.<i class="fa-solid fa-heart"></i> by Code_with_Sohail.
+                </p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Event Detail Modal -->
+    <div class="modal" id="event-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-title"></h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body" id="modal-body">
+                <!-- Event details will be populated here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Toast -->
+    <div class="toast" id="success-toast">
+        <div class="toast-content">
+            <i class="fas fa-check-circle"></i>
+            <span id="toast-message">Event created successfully!</span>
+        </div>
+    </div>
+
+    <script src="./script.js"></script>
+</body>
+
+</html>
